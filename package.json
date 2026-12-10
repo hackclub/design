@@ -23,6 +23,7 @@
     "test:e2e": "bun run clean && bun run build && bun run test && bun run test:dist && bun run docs:build",
     "docs:dev": "bun run --cwd docs dev",
     "docs:build": "bun run --cwd docs build",
+    "set-version": "node scripts/set-version.mjs",
     "format": "prettier --write .",
     "checkFormat": "prettier --check .",
     "prepare": "bun run build"

@@ -1,7 +1,7 @@
 {
   "name": "@hackclub/meta",
   "description": "Generate meta tags for Hack Club pages",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "homepage": "https://design.hackclub.com",
   "bugs": "https://github.com/hackclub/design/issues",
   "license": "MIT",

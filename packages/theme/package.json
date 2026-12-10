@@ -1,7 +1,7 @@
 {
   "name": "@hackclub/theme",
   "description": "Hack Club's design system: tokens, CSS and framework-agnostic web components",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "keywords": [
     "hack club",
     "design system",

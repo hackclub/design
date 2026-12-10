@@ -59,6 +59,10 @@ jobs:
       - run: bun run test
       - run: bun run test:dist
 
+      # Packs with the lerna.json version, whatever bun.lock records
+      - name: Pin workspace dependencies to the release version
+        run: node scripts/pin-workspace-deps.mjs
+
       - name: Publish packages
         env:
           DRY_RUN: ${{ github.event_name != 'release' }}
@@ -72,6 +76,9 @@ jobs:
           for pkg in tokens css-base components theme meta; do
             (cd "packages/$pkg" && bun pm pack --filename "$pack_dir/$pkg.tgz")
           done
+
+          # Fails if workspace:* was written out as anything but the release version
+          node scripts/check-packed-manifests.mjs "$pack_dir" "$(node -p "require('./lerna.json').version")"
 
           # Dependency order: dependencies before their dependents
           for pkg in tokens css-base components theme meta; do

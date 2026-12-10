@@ -25,7 +25,6 @@
     },
     "docs": {
       "name": "@hackclub/theme-docs",
-      "version": "0.0.1",
       "dependencies": {
         "@hackclub/theme": "workspace:*",
         "astro": "^7.4.0",
@@ -33,7 +32,7 @@
     },
     "packages/components": {
       "name": "@hackclub/components",
-      "version": "1.0.0",
+      "version": "2.0.1",
       "dependencies": {
         "@hackclub/tokens": "workspace:*",
         "lit": "^3.3.3",
@@ -45,14 +44,14 @@
     },
     "packages/css-base": {
       "name": "@hackclub/css-base",
-      "version": "1.0.0",
+      "version": "2.0.1",
       "devDependencies": {
         "@hackclub/tokens": "workspace:*",
       },
     },
     "packages/meta": {
       "name": "@hackclub/meta",
-      "version": "1.2.1",
+      "version": "2.0.1",
       "peerDependencies": {
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -60,7 +59,7 @@
     },
     "packages/theme": {
       "name": "@hackclub/theme",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "dependencies": {
         "@hackclub/components": "workspace:*",
         "@hackclub/tokens": "workspace:*",
@@ -71,7 +70,7 @@
     },
     "packages/tokens": {
       "name": "@hackclub/tokens",
-      "version": "1.0.0",
+      "version": "2.0.1",
     },
   },
   "packages": {

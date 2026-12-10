@@ -23,6 +23,17 @@ bun run test
 bun run test:e2e   # clean build + tests + dist smoke test + docs build
 ```
 
+## Releasing
+
+Every package shares one version, kept in `lerna.json`. To change it:
+
+```sh
+bun run set-version 2.1.0   # updates lerna.json, every package and bun.lock
+```
+
+Commit that, then publish a GitHub release tagged `v2.1.0`. The publish
+workflow checks the tag matches `lerna.json` before publishing to npm.
+
 ## Pull Requests
 
 When opening a pull request, please be sure to update any relevant documentation.
