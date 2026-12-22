@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit'
+import type { GlyphName } from '../glyph-names'
 import { define } from '../internal/define'
 import { base, focusRing } from '../internal/styles'
 import { proseCSS } from '../prose-css'
@@ -65,11 +66,14 @@ const calloutIcons: Record<CalloutTone, string> = {
 export class HcCallout extends LitElement {
   static properties = {
     tone: { reflect: true },
-    heading: {}
+    heading: {},
+    icon: {}
   }
 
   declare tone: CalloutTone
   declare heading?: string
+  /** Optional glyph name to replace the tone's default icon. */
+  declare icon?: GlyphName
 
   constructor() {
     super()
@@ -129,7 +133,10 @@ export class HcCallout extends LitElement {
   render() {
     const hasHeading = this.heading || this.querySelector('[slot="heading"]')
     return html`<div class="callout" part="callout" role="note">
-      <hc-icon glyph=${calloutIcons[this.tone] ?? 'info'} size="28"></hc-icon>
+      <hc-icon
+        glyph=${this.icon || calloutIcons[this.tone] || 'info'}
+        size="28"
+      ></hc-icon>
       <div class="content">
         ${
           hasHeading
