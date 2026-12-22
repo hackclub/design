@@ -598,12 +598,14 @@ export const components: ComponentDoc[] = [
         layout: 'block',
         html: `<hc-callout heading="Note">Clubs meet weekly during the school year.</hc-callout>
 <hc-callout tone="tip" heading="Tip">Ask your club leader for a sticker pack.</hc-callout>
+<hc-callout tone="tip" icon="badge-check" heading="Verified">This organizer has been verified.</hc-callout>
 <hc-callout tone="warning">Applications close Friday.</hc-callout>
 <hc-callout tone="danger" heading="Heads up">Never share your HCB login.</hc-callout>`
       }
     ],
     attributes: [
       ['tone', '', '"note" | "tip" | "warning" | "danger"', '"note"'],
+      ['icon', 'Override the tone’s default icon with a glyph name', 'string'],
       ['heading', 'Bold heading', 'string']
     ],
     slots: [
