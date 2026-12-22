@@ -607,7 +607,7 @@ export const components: ComponentDoc[] = [
       ['tone', '', '"note" | "tip" | "warning" | "danger"', '"note"'],
       [
         'icon',
-        'Override the tone’s default icon with a glyph name',
+        'Override the tone’s default icon with an icon name from icons.hackclub.com',
         'GlyphName'
       ],
       ['heading', 'Bold heading', 'string']
