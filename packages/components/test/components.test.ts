@@ -307,16 +307,22 @@ test('hc-callout picks an icon per tone', async () => {
 })
 
 test('hc-callout allows overriding and resetting the icon', async () => {
-  const el = await mount<HTMLElement & { icon?: string; updateComplete: Promise<unknown> }>(
-    '<hc-callout tone="tip" icon="badge-check">Verified</hc-callout>'
+  const el = await mount<
+    HTMLElement & { icon?: string; updateComplete: Promise<unknown> }
+  >('<hc-callout tone="tip" icon="badge-check">Verified</hc-callout>')
+  expect(shadow(el).querySelector('hc-icon')!.getAttribute('glyph')).toBe(
+    'badge-check'
   )
-  expect(shadow(el).querySelector('hc-icon')!.getAttribute('glyph')).toBe('badge-check')
 
-  el.icon = 'check'
+  el.icon = 'checkmark'
   await el.updateComplete
-  expect(shadow(el).querySelector('hc-icon')!.getAttribute('glyph')).toBe('check')
+  expect(shadow(el).querySelector('hc-icon')!.getAttribute('glyph')).toBe(
+    'checkmark'
+  )
 
   el.icon = undefined
   await el.updateComplete
-  expect(shadow(el).querySelector('hc-icon')!.getAttribute('glyph')).toBe('idea')
+  expect(shadow(el).querySelector('hc-icon')!.getAttribute('glyph')).toBe(
+    'idea'
+  )
 })

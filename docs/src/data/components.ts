@@ -605,7 +605,11 @@ export const components: ComponentDoc[] = [
     ],
     attributes: [
       ['tone', '', '"note" | "tip" | "warning" | "danger"', '"note"'],
-      ['icon', 'Override the tone’s default icon with a glyph name', 'string'],
+      [
+        'icon',
+        'Override the tone’s default icon with a glyph name',
+        'GlyphName'
+      ],
       ['heading', 'Bold heading', 'string']
     ],
     slots: [
